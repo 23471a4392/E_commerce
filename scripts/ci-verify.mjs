@@ -6,15 +6,15 @@
 import { spawnSync } from 'node:child_process';
 
 const steps = [
-  { name: 'Static Lint & TypeScript Check', cmd: 'npm', args: ['run', 'lint'] },
-  { name: 'Unit & Integration Test Suite', cmd: 'npm', args: ['test'] },
+  { name: 'Static Lint & TypeScript Check', command: 'npm run lint' },
+  { name: 'Unit & Integration Test Suite', command: 'npm test' },
 ];
 
 for (const step of steps) {
   console.log(`\n=== Running: ${step.name} ===`);
-  const result = spawnSync(step.cmd, step.args, {
+  const result = spawnSync(step.command, {
     stdio: 'inherit',
-    shell: process.platform === 'win32',
+    shell: true,
   });
   if (result.status !== 0) {
     console.error(`\n[CI FAILED] Step "${step.name}" exited with code ${result.status}`);
