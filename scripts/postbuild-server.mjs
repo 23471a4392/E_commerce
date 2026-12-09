@@ -13,4 +13,17 @@ if (!fs.existsSync(distDir)) {
 
 const pkgPath = path.join(distDir, 'package.json');
 fs.writeFileSync(pkgPath, JSON.stringify({ type: 'commonjs' }, null, 2) + '\n', 'utf8');
-console.log('Wrote server/dist/package.json with { "type": "commonjs" }.');
+
+// Copy static JS seed files so compiled server/dist can require them directly
+const srcSeedsDir = path.join(process.cwd(), 'server', 'src', 'db', 'seeds');
+const distSeedsDir = path.join(distDir, 'server', 'src', 'db', 'seeds');
+if (fs.existsSync(srcSeedsDir)) {
+  fs.mkdirSync(distSeedsDir, { recursive: true });
+  for (const file of fs.readdirSync(srcSeedsDir)) {
+    if (file.endsWith('.js')) {
+      fs.copyFileSync(path.join(srcSeedsDir, file), path.join(distSeedsDir, file));
+    }
+  }
+}
+
+console.log('Prepared server/dist CommonJS manifest and copied seed modules.');
