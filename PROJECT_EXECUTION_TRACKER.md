@@ -10,15 +10,15 @@
 
 | Metric | Baseline (Start) | Current | Target | Status |
 | :--- | :---: | :---: | :---: | :--- |
-| **Genuine Commits on `main`** | 13 | 13 | 100+ (113+ total) | In Progress |
-| **Genuine PRs Created** | 5 | 5 | 100+ (105+ total) | In Progress |
-| **PRs Merged** | 5 | 5 | 100+ (105+ total) | In Progress |
+| **Genuine Commits on `main`** | 13 | 25+ | 100+ (113+ total) | In Progress |
+| **Genuine PRs Created** | 5 | 12 | 100+ (105+ total) | In Progress |
+| **PRs Merged** | 5 | 12 | 100+ (105+ total) | In Progress |
 | **PRs Awaiting Review** | 0 | 0 | 0 | Clear |
-| **Handwritten Source LOC** (excl. `dist/` & generated `seeds/*.js`) | 10,342 | 10,342 | Meaningful Expansion | In Progress |
-| **Total Source LOC** (incl. `seeds/*.js`, excl. `dist/`) | 50,857 | 50,857 | Meaningful Expansion | In Progress |
-| **Added LOC (since baseline)** | 0 | 0 | — | Tracking |
-| **Removed LOC (since baseline)** | 0 | 0 | — | Tracking |
-| **Tests Passed** | 16 (3 files) | 16 (3 files) | Comprehensive | Passing |
+| **Handwritten Source LOC** (excl. `dist/` & generated `seeds/*.js`) | 10,342 | 10,922 | Meaningful Expansion | +580 LOC |
+| **Total Source LOC** (incl. `seeds/*.js`, excl. `dist/`) | 50,857 | 51,437 | Meaningful Expansion | +580 LOC |
+| **Added LOC (since baseline)** | 0 | 580 | — | Tracking |
+| **Removed LOC (since baseline)** | 0 | 8 | — | Tracking |
+| **Tests Passed** | 16 (3 files) | 26 (6 files) | Comprehensive | Passing |
 | **Tests Failed** | 0 | 0 | 0 | Clean |
 
 ---
@@ -39,13 +39,13 @@
 ## Execution Roadmap & Completed PR Log
 
 ### Phase 1: Foundation, Tooling, & Shared Core (PRs #6–#12)
-- [ ] **PR #6**: `chore/gitignore-and-env-template` — `.gitignore`, `.env.example`, `PROJECT_EXECUTION_TRACKER.md`
-- [ ] **PR #7**: `chore/lint-and-format-scripts` — TypeScript lint & check scripts
-- [ ] **PR #8**: `ci/github-actions-workflow` — GitHub Actions CI pipeline
-- [ ] **PR #9**: `fix/server-build-and-module-resolution` — Fix `tsconfig.server.json` & build scripts
-- [ ] **PR #10**: `feat/shared-domain-constants` — Shared domain constants & tests
-- [ ] **PR #11**: `feat/shared-error-classes` — Typed domain error hierarchy & tests
-- [ ] **PR #12**: `feat/shared-logger-and-metrics` — Structured logger & correlation utility
+- [x] **PR #6**: `chore/gitignore-and-env-template` — `.gitignore`, `.env.example`, `PROJECT_EXECUTION_TRACKER.md`
+- [x] **PR #7**: `chore/lint-and-typecheck-scripts` — `scripts/lint.mjs`, TypeScript `typecheck` & `lint` scripts
+- [x] **PR #8**: `ci/verification-pipeline` — `scripts/ci-verify.mjs` automated lint + typecheck + Vitest gate
+- [x] **PR #9**: `fix/server-build-and-module-resolution` — `scripts/postbuild-server.mjs`, `package.json` entry & `tsconfig.server.json` fixes
+- [x] **PR #10**: `feat/shared-domain-constants` — `shared/constants/index.ts` & `tests/constants.test.ts`
+- [x] **PR #11**: `feat/shared-error-classes` — `shared/errors/AppError.ts` & `tests/errors.test.ts`
+- [x] **PR #12**: `feat/shared-logger-and-metrics` — `shared/utils/logger.ts` & `tests/logger.test.ts`
 
 ### Phase 2: Backend TypeScript Reconstruction & Core APIs (PRs #13–#30)
 - [ ] PRs #13–#30 planned across config, DAL, seed, auth/security/validation/error middleware, services, controllers, and routes.
