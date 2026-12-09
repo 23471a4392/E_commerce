@@ -30,7 +30,7 @@ function makeRes() {
 describe('Security Middleware', () => {
   it('sets hardened HTTP security headers', () => {
     const res = makeRes();
-    const next = vi.fn() as NextFunction;
+    const next = vi.fn() as unknown as NextFunction;
     securityHeaders({} as Request, res, next);
 
     expect(res.headers['X-Content-Type-Options']).toBe('nosniff');
@@ -42,13 +42,13 @@ describe('Security Middleware', () => {
   it('propagates incoming x-request-id or generates one', () => {
     const req1 = { headers: { 'x-request-id': 'trace-999' } } as unknown as RequestWithId;
     const res1 = makeRes();
-    requestCorrelation(req1, res1, vi.fn() as NextFunction);
+    requestCorrelation(req1, res1, vi.fn() as unknown as NextFunction);
     expect(req1.requestId).toBe('trace-999');
     expect(res1.headers['X-Request-Id']).toBe('trace-999');
 
     const req2 = { headers: {} } as unknown as RequestWithId;
     const res2 = makeRes();
-    requestCorrelation(req2, res2, vi.fn() as NextFunction);
+    requestCorrelation(req2, res2, vi.fn() as unknown as NextFunction);
     expect(req2.requestId).toBeTruthy();
     expect(res2.headers['X-Request-Id']).toBe(req2.requestId);
   });
@@ -58,19 +58,19 @@ describe('Security Middleware', () => {
     const req = { ip: '10.0.0.1' } as Request;
 
     const res1 = makeRes();
-    const next1 = vi.fn() as NextFunction;
+    const next1 = vi.fn() as unknown as NextFunction;
     limiter(req, res1, next1);
     expect(next1).toHaveBeenCalledOnce();
     expect(res1.headers['X-RateLimit-Remaining']).toBe('1');
 
     const res2 = makeRes();
-    const next2 = vi.fn() as NextFunction;
+    const next2 = vi.fn() as unknown as NextFunction;
     limiter(req, res2, next2);
     expect(next2).toHaveBeenCalledOnce();
     expect(res2.headers['X-RateLimit-Remaining']).toBe('0');
 
     const res3 = makeRes();
-    const next3 = vi.fn() as NextFunction;
+    const next3 = vi.fn() as unknown as NextFunction;
     limiter(req, res3, next3);
     expect(next3).not.toHaveBeenCalled();
     expect(res3.statusCode).toBe(429);

@@ -21,7 +21,7 @@ describe('Validation Middleware', () => {
 
   it('sanitizes req.body in-place via sanitizeBody middleware', () => {
     const req = { body: { email: '  alex@example.com  ' } } as Request;
-    const next = vi.fn() as NextFunction;
+    const next = vi.fn() as unknown as NextFunction;
     sanitizeBody(req, {} as Response, next);
     expect(req.body.email).toBe('alex@example.com');
     expect(next).toHaveBeenCalledOnce();
