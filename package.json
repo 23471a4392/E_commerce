@@ -12,7 +12,9 @@
     "build": "npm run build:server && npm run build:client",
     "start": "node server/dist/server.js",
     "seed": "tsx server/src/db/seed.ts",
-    "test": "vitest run"
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.server.json --noEmit",
+    "lint": "node scripts/lint.mjs && npm run typecheck"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
