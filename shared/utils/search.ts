@@ -73,6 +73,9 @@ export class SearchEngineUtils {
       }
     }
 
+    // Only apply popularity boost if at least one search term matched
+    if (score === 0) return 0;
+
     // Boost featured and highly rated products slightly
     if (product.isFeatured) score += 5;
     score += (product.rating || 0) * 2;
