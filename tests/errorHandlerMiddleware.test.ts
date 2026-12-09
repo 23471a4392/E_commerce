@@ -28,7 +28,7 @@ describe('Error Handler Middleware', () => {
   it('serializes AppError with matching HTTP status code and requestId', () => {
     const res = createMockRes();
     const req = { originalUrl: '/api/v1/orders', requestId: 'req-42' } as unknown as Request;
-    errorHandler(new ValidationError('Invalid quantity'), req, res, vi.fn() as NextFunction);
+    errorHandler(new ValidationError('Invalid quantity'), req, res, vi.fn() as unknown as NextFunction);
 
     expect(res.statusCode).toBe(400);
     expect((res.body as { requestId: string; message: string }).requestId).toBe('req-42');
@@ -46,7 +46,7 @@ describe('Error Handler Middleware', () => {
     expect(next.mock.calls[0][0]).toBeInstanceOf(Error);
 
     const res = createMockRes();
-    errorHandler(new Error('Unexpected failure'), { originalUrl: '/' } as Request, res, vi.fn() as NextFunction);
+    errorHandler(new Error('Unexpected failure'), { originalUrl: '/' } as Request, res, vi.fn() as unknown as NextFunction);
     expect(res.statusCode).toBe(500);
   });
 });
