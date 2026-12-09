@@ -56,7 +56,7 @@ describe('OrderController', () => {
           shippingMethodId: 'standard',
           paymentMethod: 'paypal',
         },
-      } as AuthenticatedRequest,
+      } as unknown as AuthenticatedRequest,
       cRes
     );
     expect(cRes.statusCode).toBe(201);
@@ -67,7 +67,7 @@ describe('OrderController', () => {
     expect((getRes.body as { data: { id: string } }).data.id).toBe(createdOrder.id);
 
     const myRes = mockRes();
-    await getMyOrders({ user } as AuthenticatedRequest, myRes);
+    await getMyOrders({ user } as unknown as AuthenticatedRequest, myRes);
     expect((myRes.body as { data: unknown[] }).data).toHaveLength(1);
 
     const rcpRes = mockRes();

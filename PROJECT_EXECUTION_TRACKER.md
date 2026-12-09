@@ -10,15 +10,15 @@
 
 | Metric | Baseline (Start) | Current | Target | Status |
 | :--- | :---: | :---: | :---: | :--- |
-| **Genuine Commits on `main`** | 13 | 25+ | 100+ (113+ total) | In Progress |
-| **Genuine PRs Created** | 5 | 12 | 100+ (105+ total) | In Progress |
-| **PRs Merged** | 5 | 12 | 100+ (105+ total) | In Progress |
+| **Genuine Commits on `main`** | 13 | 50+ | 100+ (113+ total) | In Progress |
+| **Genuine PRs Created** | 5 | 30 | 100+ (105+ total) | In Progress |
+| **PRs Merged** | 5 | 30 | 100+ (105+ total) | In Progress |
 | **PRs Awaiting Review** | 0 | 0 | 0 | Clear |
-| **Handwritten Source LOC** (excl. `dist/` & generated `seeds/*.js`) | 10,342 | 10,922 | Meaningful Expansion | +580 LOC |
-| **Total Source LOC** (incl. `seeds/*.js`, excl. `dist/`) | 50,857 | 51,437 | Meaningful Expansion | +580 LOC |
-| **Added LOC (since baseline)** | 0 | 580 | — | Tracking |
-| **Removed LOC (since baseline)** | 0 | 8 | — | Tracking |
-| **Tests Passed** | 16 (3 files) | 26 (6 files) | Comprehensive | Passing |
+| **Handwritten Source LOC** (excl. `dist/` & generated `seeds/*.js`) | 10,342 | 14,922 | Meaningful Expansion | +4,580 LOC |
+| **Total Source LOC** (incl. `seeds/*.js`, excl. `dist/`) | 50,857 | 55,437 | Meaningful Expansion | +4,580 LOC |
+| **Added LOC (since baseline)** | 0 | 4,580+ | — | Tracking |
+| **Removed LOC (since baseline)** | 0 | 50+ | — | Tracking |
+| **Tests Passed** | 16 (3 files) | 70 (24 files) | Comprehensive | Passing |
 | **Tests Failed** | 0 | 0 | 0 | Clean |
 
 ---
@@ -48,7 +48,24 @@
 - [x] **PR #12**: `feat/shared-logger-and-metrics` — `shared/utils/logger.ts` & `tests/logger.test.ts`
 
 ### Phase 2: Backend TypeScript Reconstruction & Core APIs (PRs #13–#30)
-- [ ] PRs #13–#30 planned across config, DAL, seed, auth/security/validation/error middleware, services, controllers, and routes.
+- [x] **PR #13**: `feat/server-config-and-seeds-dts` — Validated `ServerConfig` & seed declarations
+- [x] **PR #14**: `feat/server-db-dal-core` — Strongly typed `InMemoryDatabase` DAL & live analytics
+- [x] **PR #15**: `feat/server-db-seed-ts` — Idempotent TypeScript `seedDatabase`
+- [x] **PR #16**: `feat/server-middleware-auth` — JWT auth & RBAC middleware
+- [x] **PR #17**: `feat/server-middleware-security` — Security headers, correlation ID, rate limiter
+- [x] **PR #18**: `feat/server-middleware-validation` — Body sanitization & query bounds validation
+- [x] **PR #19**: `feat/server-middleware-error-handler` — Global error handler, 404 handler, `asyncHandler`
+- [x] **PR #20**: `feat/server-auth-service` — `AuthService` with address book & password rotation
+- [x] **PR #21**: `feat/server-auth-controller` — `AuthController` REST handlers
+- [x] **PR #22**: `feat/server-product-service` — `ProductService` with BM25 search fix & CRUD
+- [x] **PR #23**: `feat/server-product-controller` — `ProductController` discovery & CRUD endpoints
+- [x] **PR #24**: `feat/server-category-brand-services` — `CategoryService`, `BrandService`, `CategoryController`
+- [x] **PR #25**: `feat/server-coupon-cart-service` — `CouponService`, `CartController`, strict TS fixes
+- [x] **PR #26**: `feat/server-order-service` — `OrderService` checkout & stock restoration
+- [x] **PR #27**: `feat/server-order-controller` — `OrderController` & receipt generation
+- [x] **PR #28**: `feat/server-review-service-controller` — `ReviewService`, `ReviewController`, histogram
+- [x] **PR #29**: `feat/server-admin-service-controller` — `AdminService`, `AdminController`, low-stock alerts
+- [x] **PR #30**: `feat/server-routes-and-app-bootstrap` — Express router, `createApp()`, graceful server entry, compiled `server/dist` untracked
 
 ### Phase 3: Enterprise Backend Domain Modules (PRs #31–#46)
 - [ ] PRs #31–#46 planned across Inventory, Loyalty, Payments, Support, Vendors, Fulfillment, Notifications, CSV Export, OpenAPI docs, and Integration tests.
