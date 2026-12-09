@@ -14,7 +14,8 @@
     "seed": "tsx server/src/db/seed.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.server.json --noEmit",
-    "lint": "node scripts/lint.mjs && npm run typecheck"
+    "lint": "node scripts/lint.mjs && npm run typecheck",
+    "ci": "node scripts/ci-verify.mjs"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
