@@ -44,7 +44,7 @@ describe('ReviewService & ReviewController', () => {
 
     const cRes = mockRes();
     await createReview(
-      { user, body: { productId: 'p-1', rating: 5, title: 'Awesome', comment: 'Works great' } } as AuthenticatedRequest,
+      { user, body: { productId: 'p-1', rating: 5, title: 'Awesome', comment: 'Works great' } } as unknown as AuthenticatedRequest,
       cRes
     );
     expect(cRes.statusCode).toBe(201);

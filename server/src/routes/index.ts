@@ -1,0 +1,71 @@
+import { Router } from 'express';
+import * as authController from '../controllers/authController';
+import * as productController from '../controllers/productController';
+import * as categoryController from '../controllers/categoryController';
+import * as cartController from '../controllers/cartController';
+import * as orderController from '../controllers/orderController';
+import * as reviewController from '../controllers/reviewController';
+import * as adminController from '../controllers/adminController';
+import { authenticateJWT, optionalAuth, requireAdmin } from '../middleware/auth';
+import { asyncHandler } from '../middleware/errorHandler';
+import { requireBodyFields, validateCatalogQuery } from '../middleware/validate';
+
+const router = Router();
+
+// --- AUTH ROUTES ---
+router.post('/auth/register', requireBodyFields(['name', 'email', 'password']), asyncHandler(authController.register));
+router.post('/auth/login', requireBodyFields(['email', 'password']), asyncHandler(authController.login));
+router.get('/auth/me', authenticateJWT, asyncHandler(authController.getMe));
+router.put('/auth/profile', authenticateJWT, asyncHandler(authController.updateProfile));
+router.post('/auth/addresses', authenticateJWT, asyncHandler(authController.addAddress));
+router.delete('/auth/addresses/:index', authenticateJWT, asyncHandler(authController.removeAddress));
+router.post('/auth/wishlist', authenticateJWT, asyncHandler(authController.toggleWishlist));
+router.post('/auth/change-password', authenticateJWT, requireBodyFields(['currentPassword', 'newPassword']), asyncHandler(authController.changePassword));
+
+// --- PRODUCT CATALOG ROUTES ---
+router.get('/products', validateCatalogQuery, asyncHandler(productController.getProducts));
+router.get('/products/featured', asyncHandler(productController.getFeaturedProducts));
+router.get('/products/trending', asyncHandler(productController.getTrendingProducts));
+router.get('/products/autocomplete', asyncHandler(productController.getAutocomplete));
+router.get('/products/:id/related', asyncHandler(productController.getRelatedProducts));
+router.get('/products/:slug', asyncHandler(productController.getProductBySlug));
+router.post('/products', authenticateJWT, requireAdmin, asyncHandler(productController.createProduct));
+router.put('/products/:id', authenticateJWT, requireAdmin, asyncHandler(productController.updateProduct));
+router.delete('/products/:id', authenticateJWT, requireAdmin, asyncHandler(productController.deleteProduct));
+
+// --- CATEGORIES & BRANDS ---
+router.get('/categories', asyncHandler(categoryController.getCategories));
+router.get('/categories/:id', asyncHandler(categoryController.getCategoryById));
+router.post('/categories', authenticateJWT, requireAdmin, asyncHandler(categoryController.createCategory));
+router.get('/brands', asyncHandler(categoryController.getBrands));
+router.post('/brands', authenticateJWT, requireAdmin, asyncHandler(categoryController.createBrand));
+
+// --- CART & COUPONS ---
+router.post('/cart/validate-coupon', asyncHandler(cartController.validateCoupon));
+router.post('/cart/quote', asyncHandler(cartController.getCartQuote));
+
+// --- ORDERS ---
+router.post('/orders', optionalAuth, asyncHandler(orderController.createOrder));
+router.get('/orders/my-orders', authenticateJWT, asyncHandler(orderController.getMyOrders));
+router.get('/orders/:id/receipt', asyncHandler(orderController.getOrderReceipt));
+router.get('/orders/:id', asyncHandler(orderController.getOrderById));
+router.post('/orders/:id/cancel', authenticateJWT, asyncHandler(orderController.cancelOrder));
+
+// --- REVIEWS ---
+router.get('/reviews/:productId', asyncHandler(reviewController.getProductReviews));
+router.post('/reviews', authenticateJWT, asyncHandler(reviewController.createReview));
+router.post('/reviews/:id/helpful', asyncHandler(reviewController.markReviewHelpful));
+router.post('/reviews/:id/reply', authenticateJWT, requireAdmin, asyncHandler(reviewController.replyToReview));
+router.delete('/reviews/:id', authenticateJWT, requireAdmin, asyncHandler(reviewController.deleteReview));
+
+// --- ADMIN ---
+router.get('/admin/analytics', authenticateJWT, requireAdmin, asyncHandler(adminController.getDashboardAnalytics));
+router.get('/admin/orders', authenticateJWT, requireAdmin, asyncHandler(adminController.getAllOrdersAdmin));
+router.put('/admin/orders/:id/status', authenticateJWT, requireAdmin, asyncHandler(adminController.updateOrderStatusAdmin));
+router.get('/admin/customers', authenticateJWT, requireAdmin, asyncHandler(adminController.getAllCustomersAdmin));
+router.get('/admin/low-stock', authenticateJWT, requireAdmin, asyncHandler(adminController.getLowStockAlertsAdmin));
+router.get('/admin/coupons', authenticateJWT, requireAdmin, asyncHandler(cartController.listCoupons));
+router.post('/admin/coupons', authenticateJWT, requireAdmin, asyncHandler(cartController.createCoupon));
+router.delete('/admin/coupons/:code', authenticateJWT, requireAdmin, asyncHandler(cartController.deleteCoupon));
+
+export default router;

@@ -1,48 +1,43 @@
 /**
- * Oppenheimer E-Commerce API — main entry point
+ * Oppenheimer E-Commerce API — main HTTP server entry point
  */
-import express from "express";
-import cors from "cors";
-import morgan from "morgan";
+import { config } from './config';
+import { createApp } from './app';
+import { seedDatabase } from './db/seed';
+import { createLogger } from '../../shared/utils/logger';
 
-const app = express();
-const PORT = Number(process.env.PORT) || 5000;
+const log = createLogger('server');
+const app = createApp();
 
-app.use(cors({ origin: true, credentials: true }));
-app.use(express.json({ limit: "10mb" }));
-app.use(morgan("dev"));
+async function bootstrap() {
+  await seedDatabase();
 
-app.get("/api/health", (_req, res) => {
-  res.json({
-    status: "OK",
-    service: "Oppenheimer E-Commerce API",
-    timestamp: new Date().toISOString(),
-    version: "1.0.0",
+  const server = app.listen(config.port, () => {
+    log.info('Oppenheimer Server started', {
+      port: config.port,
+      env: config.nodeEnv,
+      apiBase: `http://localhost:${config.port}/api/v1`,
+    });
   });
-});
 
-app.get("/api/v1/products", (_req, res) => {
-  res.json({ products: [], total: 0, message: "Catalog served from seed data / database layer" });
-});
+  const shutdown = (signal: string) => {
+    log.info('Graceful shutdown initiated', { signal });
+    server.close(() => {
+      log.info('HTTP server closed cleanly');
+      process.exit(0);
+    });
+  };
 
-app.get("/", (_req, res) => {
-  res.type("html").send(`<!DOCTYPE html>
-<html><head><title>Oppenheimer Store API</title></head>
-<body style="font-family:system-ui;max-width:640px;margin:2rem auto;padding:0 1rem">
-  <h1>Oppenheimer E-Commerce API</h1>
-  <p>Status: running</p>
-  <ul>
-    <li><a href="/api/health">/api/health</a></li>
-    <li><a href="/api/v1/products">/api/v1/products</a></li>
-  </ul>
-  <p>Start the Vite client with <code>npm run dev</code> for the storefront.</p>
-</body></html>`);
-});
+  process.on('SIGINT', () => shutdown('SIGINT'));
+  process.on('SIGTERM', () => shutdown('SIGTERM'));
+}
 
-if (process.env.NODE_ENV !== "test") {
-  app.listen(PORT, () => {
-    console.log(`🚀 Oppenheimer Server http://localhost:${PORT}`);
-    console.log(`📡 API Base http://localhost:${PORT}/api/v1`);
+if (config.nodeEnv !== 'test') {
+  bootstrap().catch((err) => {
+    log.error('Fatal server startup error', {
+      error: err instanceof Error ? err.message : String(err),
+    });
+    process.exit(1);
   });
 }
 
