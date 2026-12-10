@@ -9,6 +9,7 @@ import * as adminController from '../controllers/adminController';
 import * as inventoryController from '../controllers/inventoryController';
 import * as loyaltyController from '../controllers/loyaltyController';
 import * as paymentController from '../controllers/paymentController';
+import * as supportController from '../controllers/supportController';
 import { authenticateJWT, optionalAuth, requireAdmin } from '../middleware/auth';
 import { asyncHandler } from '../middleware/errorHandler';
 import { requireBodyFields, validateCatalogQuery } from '../middleware/validate';
@@ -95,5 +96,12 @@ router.get('/payments/intents/:id', optionalAuth, asyncHandler(paymentController
 router.post('/payments/refunds', authenticateJWT, asyncHandler(paymentController.requestRefund));
 router.get('/payments/refunds', authenticateJWT, asyncHandler(paymentController.listRefunds));
 router.put('/payments/refunds/:id/process', authenticateJWT, requireAdmin, asyncHandler(paymentController.processRefund));
+
+// --- SUPPORT HELP CENTER ---
+router.post('/support/tickets', authenticateJWT, asyncHandler(supportController.createTicket));
+router.get('/support/tickets', authenticateJWT, asyncHandler(supportController.listTickets));
+router.get('/support/tickets/:id', authenticateJWT, asyncHandler(supportController.getTicket));
+router.post('/support/tickets/:id/messages', authenticateJWT, asyncHandler(supportController.addTicketMessage));
+router.put('/support/tickets/:id/status', authenticateJWT, requireAdmin, asyncHandler(supportController.updateTicketStatus));
 
 export default router;
