@@ -8,6 +8,7 @@ import * as reviewController from '../controllers/reviewController';
 import * as adminController from '../controllers/adminController';
 import * as inventoryController from '../controllers/inventoryController';
 import * as loyaltyController from '../controllers/loyaltyController';
+import * as paymentController from '../controllers/paymentController';
 import { authenticateJWT, optionalAuth, requireAdmin } from '../middleware/auth';
 import { asyncHandler } from '../middleware/errorHandler';
 import { requireBodyFields, validateCatalogQuery } from '../middleware/validate';
@@ -86,5 +87,13 @@ router.get('/loyalty/account', authenticateJWT, asyncHandler(loyaltyController.g
 router.get('/loyalty/history', authenticateJWT, asyncHandler(loyaltyController.getLoyaltyHistory));
 router.get('/loyalty/rewards', asyncHandler(loyaltyController.getRewardOptions));
 router.post('/loyalty/redeem', authenticateJWT, asyncHandler(loyaltyController.redeemReward));
+
+// --- PAYMENTS & REFUNDS ---
+router.post('/payments/intents', optionalAuth, asyncHandler(paymentController.createPaymentIntent));
+router.post('/payments/intents/:id/confirm', optionalAuth, asyncHandler(paymentController.confirmPaymentIntent));
+router.get('/payments/intents/:id', optionalAuth, asyncHandler(paymentController.getPaymentIntent));
+router.post('/payments/refunds', authenticateJWT, asyncHandler(paymentController.requestRefund));
+router.get('/payments/refunds', authenticateJWT, asyncHandler(paymentController.listRefunds));
+router.put('/payments/refunds/:id/process', authenticateJWT, requireAdmin, asyncHandler(paymentController.processRefund));
 
 export default router;
