@@ -2,6 +2,7 @@ import { v4 as uuidv4 } from 'uuid';
 import { db } from '../db/database';
 import { config } from '../config';
 import { CouponService } from './couponService';
+import { LoyaltyService } from './loyaltyService';
 import { CheckoutPayload, Order, OrderItem } from '../../../shared/types/order';
 import { PricingEngine } from '../../../shared/utils/pricing';
 import { ValidationUtils } from '../../../shared/utils/validation';
@@ -98,7 +99,11 @@ export class OrderService {
       updatedAt: now,
     };
 
-    return db.createOrder(newOrder, true);
+    const created = db.createOrder(newOrder, true);
+    if (userId && userId !== 'guest-user' && created.subtotal > 0) {
+      LoyaltyService.earnPointsFromOrder(userId, created.subtotal, created.id);
+    }
+    return created;
   }
 
   public static getOrderByIdOrNumber(idOrNumber: string): Order {

@@ -7,6 +7,7 @@ import * as orderController from '../controllers/orderController';
 import * as reviewController from '../controllers/reviewController';
 import * as adminController from '../controllers/adminController';
 import * as inventoryController from '../controllers/inventoryController';
+import * as loyaltyController from '../controllers/loyaltyController';
 import { authenticateJWT, optionalAuth, requireAdmin } from '../middleware/auth';
 import { asyncHandler } from '../middleware/errorHandler';
 import { requireBodyFields, validateCatalogQuery } from '../middleware/validate';
@@ -79,5 +80,11 @@ router.get('/inventory/movements', authenticateJWT, requireAdmin, asyncHandler(i
 router.get('/inventory/purchase-orders', authenticateJWT, requireAdmin, asyncHandler(inventoryController.listPurchaseOrders));
 router.post('/inventory/purchase-orders', authenticateJWT, requireAdmin, asyncHandler(inventoryController.createPurchaseOrder));
 router.post('/inventory/purchase-orders/:id/receive', authenticateJWT, requireAdmin, asyncHandler(inventoryController.receivePurchaseOrder));
+
+// --- LOYALTY REWARDS ---
+router.get('/loyalty/account', authenticateJWT, asyncHandler(loyaltyController.getLoyaltyAccount));
+router.get('/loyalty/history', authenticateJWT, asyncHandler(loyaltyController.getLoyaltyHistory));
+router.get('/loyalty/rewards', asyncHandler(loyaltyController.getRewardOptions));
+router.post('/loyalty/redeem', authenticateJWT, asyncHandler(loyaltyController.redeemReward));
 
 export default router;
