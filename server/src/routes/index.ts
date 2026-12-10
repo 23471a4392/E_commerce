@@ -10,6 +10,7 @@ import * as inventoryController from '../controllers/inventoryController';
 import * as loyaltyController from '../controllers/loyaltyController';
 import * as paymentController from '../controllers/paymentController';
 import * as supportController from '../controllers/supportController';
+import * as vendorController from '../controllers/vendorController';
 import { authenticateJWT, optionalAuth, requireAdmin } from '../middleware/auth';
 import { asyncHandler } from '../middleware/errorHandler';
 import { requireBodyFields, validateCatalogQuery } from '../middleware/validate';
@@ -103,5 +104,14 @@ router.get('/support/tickets', authenticateJWT, asyncHandler(supportController.l
 router.get('/support/tickets/:id', authenticateJWT, asyncHandler(supportController.getTicket));
 router.post('/support/tickets/:id/messages', authenticateJWT, asyncHandler(supportController.addTicketMessage));
 router.put('/support/tickets/:id/status', authenticateJWT, requireAdmin, asyncHandler(supportController.updateTicketStatus));
+
+// --- MARKETPLACE VENDORS ---
+router.get('/vendors', asyncHandler(vendorController.listPublicStores));
+router.get('/vendors/admin/all', authenticateJWT, requireAdmin, asyncHandler(vendorController.listAllVendorsAdmin));
+router.get('/vendors/:slug', asyncHandler(vendorController.getStoreBySlug));
+router.post('/vendors/apply', authenticateJWT, asyncHandler(vendorController.applyVendor));
+router.put('/vendors/:id/status', authenticateJWT, requireAdmin, asyncHandler(vendorController.updateVendorStatus));
+router.post('/vendors/:id/payout', authenticateJWT, requireAdmin, asyncHandler(vendorController.issueVendorPayout));
+router.get('/vendors/:id/payouts', authenticateJWT, asyncHandler(vendorController.listVendorPayouts));
 
 export default router;
