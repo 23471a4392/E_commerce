@@ -11,6 +11,7 @@ import * as loyaltyController from '../controllers/loyaltyController';
 import * as paymentController from '../controllers/paymentController';
 import * as supportController from '../controllers/supportController';
 import * as vendorController from '../controllers/vendorController';
+import * as fulfillmentController from '../controllers/fulfillmentController';
 import { authenticateJWT, optionalAuth, requireAdmin } from '../middleware/auth';
 import { asyncHandler } from '../middleware/errorHandler';
 import { requireBodyFields, validateCatalogQuery } from '../middleware/validate';
@@ -113,5 +114,13 @@ router.post('/vendors/apply', authenticateJWT, asyncHandler(vendorController.app
 router.put('/vendors/:id/status', authenticateJWT, requireAdmin, asyncHandler(vendorController.updateVendorStatus));
 router.post('/vendors/:id/payout', authenticateJWT, requireAdmin, asyncHandler(vendorController.issueVendorPayout));
 router.get('/vendors/:id/payouts', authenticateJWT, asyncHandler(vendorController.listVendorPayouts));
+
+// --- FULFILLMENT & LOGISTICS ---
+router.post('/fulfillment/rates', asyncHandler(fulfillmentController.quoteShippingRates));
+router.get('/fulfillment/shipments', authenticateJWT, requireAdmin, asyncHandler(fulfillmentController.listShipments));
+router.post('/fulfillment/orders/:id/allocate', authenticateJWT, requireAdmin, asyncHandler(fulfillmentController.allocateOrderShipment));
+router.put('/fulfillment/orders/:id/advance', authenticateJWT, requireAdmin, asyncHandler(fulfillmentController.advanceOrderShipment));
+router.get('/fulfillment/orders/:id/pack-slip', authenticateJWT, requireAdmin, asyncHandler(fulfillmentController.getOrderPackSlip));
+router.get('/fulfillment/orders/:id/sla', authenticateJWT, asyncHandler(fulfillmentController.getOrderDeliverySla));
 
 export default router;
