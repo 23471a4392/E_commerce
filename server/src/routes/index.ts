@@ -12,6 +12,7 @@ import * as paymentController from '../controllers/paymentController';
 import * as supportController from '../controllers/supportController';
 import * as vendorController from '../controllers/vendorController';
 import * as fulfillmentController from '../controllers/fulfillmentController';
+import * as notificationController from '../controllers/notificationController';
 import { authenticateJWT, optionalAuth, requireAdmin } from '../middleware/auth';
 import { asyncHandler } from '../middleware/errorHandler';
 import { requireBodyFields, validateCatalogQuery } from '../middleware/validate';
@@ -122,5 +123,10 @@ router.post('/fulfillment/orders/:id/allocate', authenticateJWT, requireAdmin, a
 router.put('/fulfillment/orders/:id/advance', authenticateJWT, requireAdmin, asyncHandler(fulfillmentController.advanceOrderShipment));
 router.get('/fulfillment/orders/:id/pack-slip', authenticateJWT, requireAdmin, asyncHandler(fulfillmentController.getOrderPackSlip));
 router.get('/fulfillment/orders/:id/sla', authenticateJWT, asyncHandler(fulfillmentController.getOrderDeliverySla));
+
+// --- NOTIFICATIONS ---
+router.get('/notifications', authenticateJWT, asyncHandler(notificationController.listNotifications));
+router.post('/notifications/:id/read', authenticateJWT, asyncHandler(notificationController.markNotificationRead));
+router.post('/notifications/read-all', authenticateJWT, asyncHandler(notificationController.markAllNotificationsRead));
 
 export default router;
