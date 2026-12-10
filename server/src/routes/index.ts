@@ -6,6 +6,7 @@ import * as cartController from '../controllers/cartController';
 import * as orderController from '../controllers/orderController';
 import * as reviewController from '../controllers/reviewController';
 import * as adminController from '../controllers/adminController';
+import * as inventoryController from '../controllers/inventoryController';
 import { authenticateJWT, optionalAuth, requireAdmin } from '../middleware/auth';
 import { asyncHandler } from '../middleware/errorHandler';
 import { requireBodyFields, validateCatalogQuery } from '../middleware/validate';
@@ -67,5 +68,16 @@ router.get('/admin/low-stock', authenticateJWT, requireAdmin, asyncHandler(admin
 router.get('/admin/coupons', authenticateJWT, requireAdmin, asyncHandler(cartController.listCoupons));
 router.post('/admin/coupons', authenticateJWT, requireAdmin, asyncHandler(cartController.createCoupon));
 router.delete('/admin/coupons/:code', authenticateJWT, requireAdmin, asyncHandler(cartController.deleteCoupon));
+
+// --- INVENTORY & WAREHOUSE ---
+router.get('/inventory/warehouses', authenticateJWT, requireAdmin, asyncHandler(inventoryController.getWarehouses));
+router.get('/inventory/items', authenticateJWT, requireAdmin, asyncHandler(inventoryController.getInventory));
+router.get('/inventory/low-stock', authenticateJWT, requireAdmin, asyncHandler(inventoryController.getLowStock));
+router.post('/inventory/items/:id/adjust', authenticateJWT, requireAdmin, asyncHandler(inventoryController.adjustInventory));
+router.post('/inventory/transfer', authenticateJWT, requireAdmin, asyncHandler(inventoryController.transferInventory));
+router.get('/inventory/movements', authenticateJWT, requireAdmin, asyncHandler(inventoryController.getMovements));
+router.get('/inventory/purchase-orders', authenticateJWT, requireAdmin, asyncHandler(inventoryController.listPurchaseOrders));
+router.post('/inventory/purchase-orders', authenticateJWT, requireAdmin, asyncHandler(inventoryController.createPurchaseOrder));
+router.post('/inventory/purchase-orders/:id/receive', authenticateJWT, requireAdmin, asyncHandler(inventoryController.receivePurchaseOrder));
 
 export default router;
