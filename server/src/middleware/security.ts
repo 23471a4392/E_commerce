@@ -12,6 +12,13 @@ export function securityHeaders(_req: Request, res: Response, next: NextFunction
   res.setHeader('X-XSS-Protection', '1; mode=block');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   res.setHeader('Permissions-Policy', 'geolocation=(), microphone=(), camera=()');
+  res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
+  res.setHeader('Cross-Origin-Resource-Policy', 'same-site');
+  res.setHeader('X-DNS-Prefetch-Control', 'off');
+  res.setHeader(
+    'Content-Security-Policy',
+    "default-src 'self'; img-src 'self' https: data:; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; frame-ancestors 'none'"
+  );
   if (config.nodeEnv === 'production') {
     res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
   }
@@ -45,6 +52,11 @@ export function createRateLimiter(options: RateLimiterOptions = {
   const middleware = (req: Request, res: Response, next: NextFunction): void => {
     const key = req.ip || req.socket?.remoteAddress || 'unknown';
     const now = Date.now();
+    if (buckets.size > 1000) {
+      for (const [k, b] of buckets.entries()) {
+        if (now >= b.resetAt) buckets.delete(k);
+      }
+    }
     let bucket = buckets.get(key);
 
     if (!bucket || now >= bucket.resetAt) {
@@ -77,4 +89,11 @@ export function createRateLimiter(options: RateLimiterOptions = {
 
   middleware.reset = () => buckets.clear();
   return middleware;
+}
+
+export function createAuthRateLimiter() {
+  return createRateLimiter({
+    windowMs: 15 * 60 * 1000,
+    maxRequests: 30,
+  });
 }
