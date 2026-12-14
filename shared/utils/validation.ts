@@ -5,7 +5,7 @@ export class ValidationUtils {
   }
 
   public static isValidPhone(phone: string): boolean {
-    const phoneRegex = /^\+?[1-9]\d{1,14}$|^(\+\d{1,2}\s)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}$/;
+    const phoneRegex = /^\+?[1-9]\d{6,14}$|^(\+\d{1,2}\s)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}$/;
     return phoneRegex.test(phone.trim());
   }
 
