@@ -10,15 +10,15 @@
 
 | Metric | Baseline (Start) | Current | Target | Status |
 | :--- | :---: | :---: | :---: | :--- |
-| **Genuine Commits on `main`** | 13 | 50+ | 100+ (113+ total) | In Progress |
-| **Genuine PRs Created** | 5 | 30 | 100+ (105+ total) | In Progress |
-| **PRs Merged** | 5 | 30 | 100+ (105+ total) | In Progress |
+| **Genuine Commits on `main`** | 13 | 93+ | 100+ (113+ total) | In Progress |
+| **Genuine PRs Created** | 5 | 46 | 100+ (105+ total) | In Progress |
+| **PRs Merged** | 5 | 46 | 100+ (105+ total) | In Progress |
 | **PRs Awaiting Review** | 0 | 0 | 0 | Clear |
-| **Handwritten Source LOC** (excl. `dist/` & generated `seeds/*.js`) | 10,342 | 14,922 | Meaningful Expansion | +4,580 LOC |
-| **Total Source LOC** (incl. `seeds/*.js`, excl. `dist/`) | 50,857 | 55,437 | Meaningful Expansion | +4,580 LOC |
-| **Added LOC (since baseline)** | 0 | 4,580+ | — | Tracking |
+| **Handwritten Source LOC** (excl. `dist/` & generated `seeds/*.js`) | 10,342 | 17,925 | Meaningful Expansion | +7,583 LOC |
+| **Total Source LOC** (incl. `seeds/*.js`, excl. `dist/`) | 50,857 | 58,440 | Meaningful Expansion | +7,583 LOC |
+| **Added LOC (since baseline)** | 0 | 7,583+ | — | Tracking |
 | **Removed LOC (since baseline)** | 0 | 50+ | — | Tracking |
-| **Tests Passed** | 16 (3 files) | 70 (24 files) | Comprehensive | Passing |
+| **Tests Passed** | 16 (3 files) | 91 (40 files) | Comprehensive | Passing |
 | **Tests Failed** | 0 | 0 | 0 | Clean |
 
 ---
@@ -68,7 +68,22 @@
 - [x] **PR #30**: `feat/server-routes-and-app-bootstrap` — Express router, `createApp()`, graceful server entry, compiled `server/dist` untracked
 
 ### Phase 3: Enterprise Backend Domain Modules (PRs #31–#46)
-- [ ] PRs #31–#46 planned across Inventory, Loyalty, Payments, Support, Vendors, Fulfillment, Notifications, CSV Export, OpenAPI docs, and Integration tests.
+- [x] **PR #31**: `feat/server-inventory-dal` — `InventoryStore` warehouses, stock items, movements, POs
+- [x] **PR #32**: `feat/server-inventory-service-routes` — `EnterpriseInventoryService`, controller, `/inventory/*` routes
+- [x] **PR #33**: `feat/server-loyalty-dal-service` — `LoyaltyStore` & `LoyaltyService` tier upgrades & redemptions
+- [x] **PR #34**: `feat/server-loyalty-controller-routes` — `LoyaltyController`, `/loyalty/*` routes, checkout points accrual
+- [x] **PR #35**: `feat/server-payment-service` — `PaymentService` intents, Luhn checks, refund workflow
+- [x] **PR #36**: `feat/server-payment-controller-routes` — `PaymentController` & `/payments/*` routes
+- [x] **PR #37**: `feat/server-support-dal-service` — `SupportStore` & `SupportService` ticketing & SLA engine
+- [x] **PR #38**: `feat/server-support-controller-routes` — `SupportController` & `/support/*` routes
+- [x] **PR #39**: `feat/server-vendor-dal-service` — `VendorStore` & `VendorService` onboarding & payouts
+- [x] **PR #40**: `feat/server-vendor-controller-routes` — `VendorController` & `/vendors/*` marketplace routes
+- [x] **PR #41**: `feat/server-fulfillment-service` — `EnterpriseFulfillmentService` integrating `fulfillmentEngine`
+- [x] **PR #42**: `feat/server-fulfillment-controller-routes` — `FulfillmentController` & `/fulfillment/*` routes
+- [x] **PR #43**: `feat/server-notifications-service` — `NotificationService`, controller & `/notifications/*` routes
+- [x] **PR #44**: `feat/server-analytics-export` — Date-range analytics & formula-safe CSV exports
+- [x] **PR #45**: `feat/server-openapi-docs-endpoint` — OpenAPI 3.0.3 spec & `/api/v1/docs`
+- [x] **PR #46**: `test/server-api-integration-suite` — Full end-to-end API integration test suite & Phase 3 tracker
 
 ### Phase 4: Shared Engine Unit Test Expansion (PRs #47–#56)
 - [ ] PRs #47–#56 planned for comprehensive unit tests across all `shared/utils/` modules.
