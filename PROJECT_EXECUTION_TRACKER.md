@@ -10,13 +10,13 @@
 
 | Metric | Baseline (Start) | Current | Target | Status |
 | :--- | :---: | :---: | :---: | :--- |
-| **Genuine Commits on `main`** | 13 | 115+ | 120+ | Exceeded Minimum (100+) |
-| **Genuine PRs Created** | 5 | 56 | 105+ | In Progress (56/105) |
-| **PRs Merged** | 5 | 56 | 105+ | In Progress (56/105) |
+| **Genuine Commits on `main`** | 13 | 139+ | 120+ | Exceeded Target (100+) |
+| **Genuine PRs Created** | 5 | 68 | 105+ | In Progress (68/105) |
+| **PRs Merged** | 5 | 68 | 105+ | In Progress (68/105) |
 | **PRs Awaiting Review** | 0 | 0 | 0 | Clear |
-| **Handwritten Source LOC** (`*.ts,*.tsx,*.mjs,*.css`, excl. `dist/` & `seeds/`) | 10,342 | 17,121+ | Meaningful Expansion | +6,779+ LOC |
-| **Total Source LOC** (incl. `seeds/*.js`, excl. `dist/`) | 50,857 | 58,900+ | Meaningful Expansion | +8,000+ LOC |
-| **Added LOC (since baseline)** | 0 | 8,300+ | — | Tracking |
+| **Handwritten Source LOC** (`*.ts,*.tsx,*.mjs,*.css`, excl. `dist/` & `seeds/`) | 10,342 | 19,583 | Meaningful Expansion | +9,241 LOC |
+| **Total Source LOC** (incl. `seeds/*.js`, excl. `dist/`) | 50,857 | 60,098 | Meaningful Expansion | +9,241 LOC |
+| **Added LOC (since baseline)** | 0 | 9,800+ | — | Tracking |
 | **Removed LOC (since baseline)** | 0 | 70+ | — | Tracking |
 | **Tests Passed** | 16 (3 files) | 126 (47 files) | Comprehensive | Passing |
 | **Tests Failed** | 0 | 0 | 0 | Clean |
@@ -98,7 +98,18 @@
 - [x] **PR #56**: `test/shared-search-engine-edge-cases` — Fix `scoreDocument` zero-match noise & inline query filters, expand `tests/search.test.ts`, update Phase 4 tracker (47 files, 126 tests passing)
 
 ### Phase 5: Frontend Core Architecture, State & Layout (PRs #57–#68)
-- [ ] PRs #57–#68 planned for styles, API client, services, contexts, UI primitives, navbar, footer, cart drawer, and search autocomplete.
+- [x] **PR #57**: `feat/client-styles-and-entry` — `public/favicon.svg`, `client/src/index.css`, `App.tsx`, `main.tsx` (Vite client build green)
+- [x] **PR #58**: `feat/client-api-client` — Typed `apiClient` with JWT Bearer injection, timeouts, and error envelopes
+- [x] **PR #59**: `feat/client-domain-services` — `authService`, `productService`, `orderService`, `enterpriseService`
+- [x] **PR #60**: `feat/client-toast-context` — `ToastProvider`, `ToastViewport`, and ARIA live region notifications
+- [x] **PR #61**: `feat/client-auth-context` — `AuthProvider` with JWT session hydration and RBAC flags
+- [x] **PR #62**: `feat/client-cart-context` — `CartProvider` integrating `cartEngine`, coupon validation, and storage
+- [x] **PR #63**: `feat/client-wishlist-and-history-context` — `WishlistProvider`, `RecentlyViewedProvider`, `AppProviders`
+- [x] **PR #64**: `feat/client-ui-primitives` — `Button`, `Badge`, `Modal`, `Drawer`, `Skeleton`, `Pagination`, `RatingStars`, `EmptyState`
+- [x] **PR #65**: `feat/client-navbar` — Responsive `Navbar` with mobile menu, cart/wishlist badges, role links
+- [x] **PR #66**: `feat/client-footer-and-layout` — `Footer` with newsletter email validation & `MainLayout` with skip link
+- [x] **PR #67**: `feat/client-cart-drawer` — Slide-over `CartDrawer` with free-shipping progress, variants, and promo codes
+- [x] **PR #68**: `feat/client-search-autocomplete` — Debounced `SearchBar` combobox with recent queries, keyboard navigation, Phase 5 tracker update
 
 ### Phase 6: Storefront Pages & Customer Workflows (PRs #69–#84)
 - [ ] PRs #69–#84 planned for Home, Catalog, PDP, Checkout wizard, Order tracking, Auth, Account portal, and QuickView.
