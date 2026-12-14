@@ -24,7 +24,7 @@ export interface ProductCardProps {
   viewMode?: "grid" | "list";
 }
 
-export const ProductCard: React.FC<ProductCardProps> = ({
+export const ProductCard: React.FC<ProductCardProps> = React.memo(({
   id, slug, title, price, originalPrice, rating, reviewCount, imageUrl, brand, category,
   inStock, isNew, isFeatured, discountPercent, tags = [], onAddToCart, onToggleWishlist, isWishlisted, viewMode = "grid"
 }) => {
@@ -53,7 +53,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
            onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)}>
         <div className="relative w-40 h-40 flex-shrink-0 overflow-hidden rounded-lg bg-gray-50">
           <img src={imageUrl} alt={title} className={`w-full h-full object-cover transition-opacity ${imgLoaded ? "opacity-100" : "opacity-0"}`}
-               onLoad={() => setImgLoaded(true)} loading="lazy" />
+               onLoad={() => setImgLoaded(true)} loading="lazy" decoding="async" />
           {!imgLoaded && <div className="absolute inset-0 bg-gray-200 animate-pulse" />}
           {isNew && <span className="absolute top-2 left-2 bg-emerald-500 text-white text-xs font-semibold px-2 py-0.5 rounded">NEW</span>}
           {discountPercent && discountPercent > 0 && (
@@ -109,7 +109,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
          onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)}>
       <div className="relative aspect-square overflow-hidden bg-gray-50">
         <img src={imageUrl} alt={title} className={`w-full h-full object-cover transition-transform duration-500 ${isHovered ? "scale-105" : "scale-100"} ${imgLoaded ? "opacity-100" : "opacity-0"}`}
-             onLoad={() => setImgLoaded(true)} loading="lazy" />
+             onLoad={() => setImgLoaded(true)} loading="lazy" decoding="async" />
         {!imgLoaded && <div className="absolute inset-0 bg-gray-200 animate-pulse" />}
         <div className="absolute top-3 left-3 flex flex-col gap-1">
           {isNew && <span className="bg-emerald-500 text-white text-xs font-semibold px-2 py-0.5 rounded shadow">NEW</span>}
@@ -157,6 +157,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       </div>
     </div>
   );
-};
+});
+
+ProductCard.displayName = "ProductCard";
 
 export default ProductCard;
