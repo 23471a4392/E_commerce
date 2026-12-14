@@ -36,6 +36,8 @@ describe('Security Middleware', () => {
     expect(res.headers['X-Content-Type-Options']).toBe('nosniff');
     expect(res.headers['X-Frame-Options']).toBe('DENY');
     expect(res.headers['Referrer-Policy']).toBe('strict-origin-when-cross-origin');
+    expect(res.headers['Cross-Origin-Opener-Policy']).toBe('same-origin');
+    expect(res.headers['Content-Security-Policy']).toContain("default-src 'self'");
     expect(next).toHaveBeenCalledOnce();
   });
 

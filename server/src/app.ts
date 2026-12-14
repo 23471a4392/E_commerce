@@ -3,23 +3,31 @@ import cors from 'cors';
 import morgan from 'morgan';
 import { config } from './config';
 import apiRoutes from './routes';
-import { createRateLimiter, requestCorrelation, securityHeaders } from './middleware/security';
+import {
+  createAuthRateLimiter,
+  createRateLimiter,
+  requestCorrelation,
+  securityHeaders,
+} from './middleware/security';
 import { sanitizeBody } from './middleware/validate';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler';
 import { db } from './db/database';
 
 export function createApp(): Express {
   const app = express();
+  app.disable('x-powered-by');
 
   app.use(securityHeaders);
   app.use(requestCorrelation);
   app.use(cors({ origin: config.corsOrigin, credentials: true }));
-  app.use(express.json({ limit: '10mb' }));
-  app.use(express.urlencoded({ extended: true }));
+  app.use(express.json({ limit: '1mb' }));
+  app.use(express.urlencoded({ extended: true, limit: '1mb' }));
   app.use(sanitizeBody);
 
   if (config.nodeEnv !== 'test') {
     app.use(morgan('dev'));
+    app.use('/api/v1/auth/login', createAuthRateLimiter());
+    app.use('/api/v1/auth/register', createAuthRateLimiter());
     app.use('/api', createRateLimiter());
   }
 

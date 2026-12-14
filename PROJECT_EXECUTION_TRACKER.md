@@ -10,15 +10,15 @@
 
 | Metric | Baseline (Start) | Current | Target | Status |
 | :--- | :---: | :---: | :---: | :--- |
-| **Genuine Commits on `main`** | 13 | 171+ | 120+ | Exceeded Target (100+) |
-| **Genuine PRs Created** | 5 | 84 | 105+ | In Progress (84/105) |
-| **PRs Merged** | 5 | 84 | 105+ | In Progress (84/105) |
+| **Genuine Commits on `main`** | 13 | 199+ | 120+ | Exceeded Target (100+) |
+| **Genuine PRs Created** | 5 | 98 | 105+ | In Progress (98/105) |
+| **PRs Merged** | 5 | 98 | 105+ | In Progress (98/105) |
 | **PRs Awaiting Review** | 0 | 0 | 0 | Clear |
-| **Handwritten Source LOC** (`*.ts,*.tsx,*.mjs,*.css`, excl. `dist/` & `seeds/`) | 10,342 | 23,831 | Meaningful Expansion | +13,489 LOC |
-| **Total Source LOC** (incl. `seeds/*.js`, excl. `dist/`) | 50,857 | 64,346 | Meaningful Expansion | +13,489 LOC |
-| **Added LOC (since baseline)** | 0 | 14,100+ | — | Tracking |
+| **Handwritten Source LOC** (`*.ts,*.tsx,*.mjs,*.css`, excl. `dist/` & `seeds/`) | 10,342 | 26,362 | Meaningful Expansion | +16,020 LOC |
+| **Total Source LOC** (incl. `seeds/*.js`, excl. `dist/`) | 50,857 | 66,877 | Meaningful Expansion | +16,020 LOC |
+| **Added LOC (since baseline)** | 0 | 16,600+ | — | Tracking |
 | **Removed LOC (since baseline)** | 0 | 70+ | — | Tracking |
-| **Tests Passed** | 16 (3 files) | 126 (47 files) | Comprehensive | Passing |
+| **Tests Passed** | 16 (3 files) | 128 (48 files) | Comprehensive | Passing |
 | **Tests Failed** | 0 | 0 | 0 | Clean |
 
 ---
@@ -130,7 +130,20 @@
 - [x] **PR #84**: `feat/quickview-modal` — `QuickViewModal` + Phase 6 tracker update (23,831 handwritten LOC)
 
 ### Phase 7: Enterprise Portals, Performance, Security & Accessibility (PRs #85–#98)
-- [ ] PRs #85–#98 planned for Admin Dashboard, Inventory/Fulfillment/Customer/Coupon managers, Loyalty, Support, Vendors, App router, Accessibility, Performance, and Security hardening.
+- [x] **PR #85**: `feat/admin-kpis-and-charts` — `KpiCards` and `SalesCharts` analytics widgets
+- [x] **PR #86**: `feat/admin-product-manager` — `ProductManager` SKU CRUD & CSV export
+- [x] **PR #87**: `feat/admin-order-fulfillment-manager` — `OrderFulfillmentManager` milestone state transitions & CSV export
+- [x] **PR #88**: `feat/admin-customer-and-coupon-manager` — `CustomerDirectory` & `CouponManager`
+- [x] **PR #89**: `feat/admin-inventory-manager` — Multi-warehouse `InventoryManager` & stock adjust payload fix
+- [x] **PR #90**: `feat/admin-dashboard-and-page` — Replace `Dashboard.tsx` stub & add RBAC-guarded `AdminPage`
+- [x] **PR #91**: `feat/loyalty-portal-page` — `LoyaltyPage` tier status, redemptions & points ledger
+- [x] **PR #92**: `feat/support-portal-page` — `SupportPage` FAQ accordion & threaded ticketing desk
+- [x] **PR #93**: `feat/vendor-marketplace-pages` — `VendorsPage` seller directory/onboarding & `VendorStorePage`
+- [x] **PR #94**: `feat/client-app-router-and-error-boundary` — Complete lazy-loaded `App.tsx`, `ErrorBoundary`, `NotFoundPage`
+- [x] **PR #95**: `a11y/keyboard-focus-and-aria` — Keyboard `group-focus-within` & ARIA semantics in catalog UI
+- [x] **PR #96**: `perf/client-bundle-and-memo` — Vite `manualChunks` (`react-vendor`/`ui-icons`) & `ProductCard` `React.memo`
+- [x] **PR #97**: `perf/server-etag-and-response-cache` — Weak SHA-256 `ETag` conditional `304`, `Cache-Control`, `tests/cacheMiddleware.test.ts`
+- [x] **PR #98**: `security/server-csp-and-rate-limits` — CSP, COOP/CORP headers, `1mb` JSON limit, auth rate limiter, bucket pruning, Phase 7 tracker (26,362 handwritten LOC)
 
 ### Phase 8: Final Tests, DevOps & Documentation (PRs #99–#106)
 - [ ] PRs #99–#106 planned for client/e2e tests, Docker/Compose/Makefile, Architecture/API/Deployment docs, README, and final release notes.
