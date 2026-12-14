@@ -68,7 +68,9 @@ export function scoreDocument(doc: SearchDocument, tokens: string[]): number {
     if (tagTokens.has(t)) score += 4;
     if (descTokens.has(t)) score += 2;
   }
-  // Boost by rating and popularity
+  if (score === 0) return 0;
+
+  // Boost matched documents by rating and popularity
   score += doc.rating * 1.5;
   score += Math.min(doc.reviewCount / 20, 5);
   if (doc.inStock) score += 2;
@@ -96,9 +98,17 @@ export function searchCatalog(docs: SearchDocument[], query: SearchQuery): Searc
   const start = Date.now();
   let results = [...docs];
 
-  // Text search
+  // Text search & inline operator filters
+  let parsedCategories = query.categories;
+  let parsedBrands = query.brands;
   if (query.q && query.q.trim()) {
-    const { tokens } = parseQuery(query.q);
+    const { tokens, filters } = parseQuery(query.q);
+    if (!parsedCategories?.length && filters.categories?.length) {
+      parsedCategories = filters.categories;
+    }
+    if (!parsedBrands?.length && filters.brands?.length) {
+      parsedBrands = filters.brands;
+    }
     if (tokens.length) {
       results = results
         .map(d => ({ doc: d, score: scoreDocument(d, tokens) }))
@@ -109,11 +119,13 @@ export function searchCatalog(docs: SearchDocument[], query: SearchQuery): Searc
   }
 
   // Facet filters
-  if (query.categories?.length) {
-    results = results.filter(d => query.categories!.includes(d.category));
+  if (parsedCategories?.length) {
+    const allowed = new Set(parsedCategories.map(c => c.toLowerCase()));
+    results = results.filter(d => allowed.has(d.category.toLowerCase()));
   }
-  if (query.brands?.length) {
-    results = results.filter(d => query.brands!.includes(d.brand));
+  if (parsedBrands?.length) {
+    const allowed = new Set(parsedBrands.map(b => b.toLowerCase()));
+    results = results.filter(d => allowed.has(d.brand.toLowerCase()));
   }
   if (query.minPrice != null) results = results.filter(d => d.price >= query.minPrice!);
   if (query.maxPrice != null) results = results.filter(d => d.price <= query.maxPrice!);

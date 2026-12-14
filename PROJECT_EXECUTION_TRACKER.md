@@ -10,15 +10,15 @@
 
 | Metric | Baseline (Start) | Current | Target | Status |
 | :--- | :---: | :---: | :---: | :--- |
-| **Genuine Commits on `main`** | 13 | 93+ | 100+ (113+ total) | In Progress |
-| **Genuine PRs Created** | 5 | 46 | 100+ (105+ total) | In Progress |
-| **PRs Merged** | 5 | 46 | 100+ (105+ total) | In Progress |
+| **Genuine Commits on `main`** | 13 | 115+ | 120+ | Exceeded Minimum (100+) |
+| **Genuine PRs Created** | 5 | 56 | 105+ | In Progress (56/105) |
+| **PRs Merged** | 5 | 56 | 105+ | In Progress (56/105) |
 | **PRs Awaiting Review** | 0 | 0 | 0 | Clear |
-| **Handwritten Source LOC** (excl. `dist/` & generated `seeds/*.js`) | 10,342 | 17,925 | Meaningful Expansion | +7,583 LOC |
-| **Total Source LOC** (incl. `seeds/*.js`, excl. `dist/`) | 50,857 | 58,440 | Meaningful Expansion | +7,583 LOC |
-| **Added LOC (since baseline)** | 0 | 7,583+ | — | Tracking |
-| **Removed LOC (since baseline)** | 0 | 50+ | — | Tracking |
-| **Tests Passed** | 16 (3 files) | 91 (40 files) | Comprehensive | Passing |
+| **Handwritten Source LOC** (`*.ts,*.tsx,*.mjs,*.css`, excl. `dist/` & `seeds/`) | 10,342 | 17,121+ | Meaningful Expansion | +6,779+ LOC |
+| **Total Source LOC** (incl. `seeds/*.js`, excl. `dist/`) | 50,857 | 58,900+ | Meaningful Expansion | +8,000+ LOC |
+| **Added LOC (since baseline)** | 0 | 8,300+ | — | Tracking |
+| **Removed LOC (since baseline)** | 0 | 70+ | — | Tracking |
+| **Tests Passed** | 16 (3 files) | 126 (47 files) | Comprehensive | Passing |
 | **Tests Failed** | 0 | 0 | 0 | Clean |
 
 ---
@@ -86,7 +86,16 @@
 - [x] **PR #46**: `test/server-api-integration-suite` — Full end-to-end API integration test suite & Phase 3 tracker
 
 ### Phase 4: Shared Engine Unit Test Expansion (PRs #47–#56)
-- [ ] PRs #47–#56 planned for comprehensive unit tests across all `shared/utils/` modules.
+- [x] **PR #47**: `test/shared-formatting-utils` — Unit tests for `FormattingUtils` (`tests/formatting.test.ts`)
+- [x] **PR #48**: `test/shared-validation-utils` — Unit tests for `ValidationUtils` + E.164 minimum phone length fix
+- [x] **PR #49**: `test/shared-pricing-legacy` — Unit tests for `shared/utils/pricing.ts` (`PricingEngine`)
+- [x] **PR #50**: `test/shared-search-legacy` — Unit tests for `SearchEngineUtils` (`tests/searchLegacy.test.ts`)
+- [x] **PR #51**: `test/shared-inventory-engine` — Unit tests for `InventoryService` multi-warehouse & reservations
+- [x] **PR #52**: `test/shared-fulfillment-engine` — Unit tests for carrier rates, SLA, state transitions, warehouse allocation
+- [x] **PR #53**: `test/shared-analytics-engine` — Unit tests for KPIs, CLV, churn, funnel, top products
+- [x] **PR #54**: `test/shared-cart-engine-edge-cases` — Variant grouping, `maxQuantity` clamping, free shipping, payment validation
+- [x] **PR #55**: `test/shared-pricing-engine-edge-cases` — Coupon limits, loyalty tiers, point redemption, gift cards
+- [x] **PR #56**: `test/shared-search-engine-edge-cases` — Fix `scoreDocument` zero-match noise & inline query filters, expand `tests/search.test.ts`, update Phase 4 tracker (47 files, 126 tests passing)
 
 ### Phase 5: Frontend Core Architecture, State & Layout (PRs #57–#68)
 - [ ] PRs #57–#68 planned for styles, API client, services, contexts, UI primitives, navbar, footer, cart drawer, and search autocomplete.
