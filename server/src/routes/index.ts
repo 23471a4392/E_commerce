@@ -16,8 +16,14 @@ import * as notificationController from '../controllers/notificationController';
 import { authenticateJWT, optionalAuth, requireAdmin } from '../middleware/auth';
 import { asyncHandler } from '../middleware/errorHandler';
 import { requireBodyFields, validateCatalogQuery } from '../middleware/validate';
+import { buildOpenApiSpec } from '../docs/openapi';
 
 const router = Router();
+
+// --- API SPECIFICATION ---
+router.get('/docs', (_req, res) => {
+  res.json({ success: true, data: buildOpenApiSpec('/api/v1') });
+});
 
 // --- AUTH ROUTES ---
 router.post('/auth/register', requireBodyFields(['name', 'email', 'password']), asyncHandler(authController.register));
