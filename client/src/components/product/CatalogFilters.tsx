@@ -168,48 +168,49 @@ export const CatalogFilters: React.FC<CatalogFiltersProps> = ({
       {/* Top bar */}
       <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between">
         <div className="relative flex-1 max-w-md w-full">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" aria-hidden="true" />
           <input type="text" value={localSearch} onChange={e => setLocalSearch(e.target.value)}
+                 aria-label="Filter catalog products by keyword"
                  placeholder="Search products..." className="w-full pl-10 pr-10 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" />
           {localSearch && (
-            <button onClick={() => { setLocalSearch(""); onChange({ ...currentFilters, search: "" }); }} className="absolute right-3 top-1/2 -translate-y-1/2">
-              <X className="w-4 h-4 text-gray-400 hover:text-gray-600" />
+            <button type="button" aria-label="Clear search filter" onClick={() => { setLocalSearch(""); onChange({ ...currentFilters, search: "" }); }} className="absolute right-3 top-1/2 -translate-y-1/2">
+              <X className="w-4 h-4 text-gray-400 hover:text-gray-600" aria-hidden="true" />
             </button>
           )}
         </div>
         <div className="flex items-center gap-3 w-full sm:w-auto">
-          <button onClick={() => setShowMobileFilters(true)} className="sm:hidden flex items-center gap-2 px-3 py-2 border rounded-lg text-sm">
-            <SlidersHorizontal className="w-4 h-4" /> Filters {activeFilterCount > 0 && `(${activeFilterCount})`}
+          <button type="button" onClick={() => setShowMobileFilters(true)} className="sm:hidden flex items-center gap-2 px-3 py-2 border rounded-lg text-sm">
+            <SlidersHorizontal className="w-4 h-4" aria-hidden="true" /> Filters {activeFilterCount > 0 && `(${activeFilterCount})`}
           </button>
-          <select value={currentFilters.sortBy} onChange={e => onChange({ ...currentFilters, sortBy: e.target.value as FilterState["sortBy"] })}
+          <select aria-label="Sort products" value={currentFilters.sortBy} onChange={e => onChange({ ...currentFilters, sortBy: e.target.value as FilterState["sortBy"] })}
                   className="border border-gray-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500">
             {SORT_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
           </select>
-          <div className="hidden sm:flex border border-gray-200 rounded-lg overflow-hidden">
-            <button onClick={() => onChange({ ...currentFilters, viewMode: "grid" })}
+          <div className="hidden sm:flex border border-gray-200 rounded-lg overflow-hidden" role="group" aria-label="View mode">
+            <button type="button" aria-label="Grid view" aria-pressed={currentFilters.viewMode === "grid"} onClick={() => onChange({ ...currentFilters, viewMode: "grid" })}
                     className={`p-2 ${currentFilters.viewMode === "grid" ? "bg-indigo-50 text-indigo-600" : "text-gray-500 hover:bg-gray-50"}`}>
-              <Grid className="w-4 h-4" />
+              <Grid className="w-4 h-4" aria-hidden="true" />
             </button>
-            <button onClick={() => onChange({ ...currentFilters, viewMode: "list" })}
+            <button type="button" aria-label="List view" aria-pressed={currentFilters.viewMode === "list"} onClick={() => onChange({ ...currentFilters, viewMode: "list" })}
                     className={`p-2 ${currentFilters.viewMode === "list" ? "bg-indigo-50 text-indigo-600" : "text-gray-500 hover:bg-gray-50"}`}>
-              <List className="w-4 h-4" />
+              <List className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
-          <span className="text-sm text-gray-500 whitespace-nowrap">{isLoading ? "Loading..." : `${totalResults} results`}</span>
+          <span className="text-sm text-gray-500 whitespace-nowrap" aria-live="polite">{isLoading ? "Loading..." : `${totalResults} results`}</span>
         </div>
       </div>
 
       {/* Mobile drawer */}
       {showMobileFilters && (
-        <div className="fixed inset-0 z-50 sm:hidden">
-          <div className="absolute inset-0 bg-black/40" onClick={() => setShowMobileFilters(false)} />
+        <div className="fixed inset-0 z-50 sm:hidden" role="dialog" aria-modal="true" aria-label="Catalog filters">
+          <div className="absolute inset-0 bg-black/40" onClick={() => setShowMobileFilters(false)} aria-hidden="true" />
           <div className="absolute right-0 top-0 bottom-0 w-80 max-w-full bg-white shadow-xl p-4 overflow-y-auto">
             <div className="flex justify-between items-center mb-4">
               <h2 className="font-semibold text-lg">Filters</h2>
-              <button onClick={() => setShowMobileFilters(false)}><X className="w-5 h-5" /></button>
+              <button type="button" aria-label="Close filters" onClick={() => setShowMobileFilters(false)}><X className="w-5 h-5" aria-hidden="true" /></button>
             </div>
             {sidebar}
-            <button onClick={() => setShowMobileFilters(false)} className="mt-4 w-full bg-indigo-600 text-white py-2 rounded-lg font-medium">
+            <button type="button" onClick={() => setShowMobileFilters(false)} className="mt-4 w-full bg-indigo-600 text-white py-2 rounded-lg font-medium">
               Show {totalResults} results
             </button>
           </div>

@@ -87,13 +87,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               {savings > 0 && <span className="text-sm text-emerald-600 ml-2">Save {savings}%</span>}
             </div>
             <div className="flex items-center gap-2">
-              <button onClick={() => onToggleWishlist?.(id)} className="p-2 rounded-full hover:bg-gray-100" aria-label="Wishlist">
-                <Heart className={`w-5 h-5 ${isWishlisted ? "fill-rose-500 text-rose-500" : "text-gray-400"}`} />
+              <button type="button" onClick={() => onToggleWishlist?.(id)} className="p-2 rounded-full hover:bg-gray-100" aria-label={`Wishlist ${title}`} aria-pressed={Boolean(isWishlisted)}>
+                <Heart className={`w-5 h-5 ${isWishlisted ? "fill-rose-500 text-rose-500" : "text-gray-400"}`} aria-hidden="true" />
               </button>
-              <button onClick={handleAdd} disabled={!inStock}
+              <button type="button" onClick={handleAdd} disabled={!inStock}
                       className={`flex items-center gap-2 px-4 py-2 rounded-lg font-medium text-sm transition-colors
                         ${inStock ? "bg-indigo-600 text-white hover:bg-indigo-700" : "bg-gray-200 text-gray-400 cursor-not-allowed"}`}>
-                <ShoppingCart className="w-4 h-4" />
+                <ShoppingCart className="w-4 h-4" aria-hidden="true" />
                 {inStock ? "Add to Cart" : "Out of Stock"}
               </button>
             </div>
@@ -118,15 +118,15 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         {discountPercent && discountPercent > 0 && (
           <span className="absolute top-3 right-3 bg-rose-500 text-white text-xs font-bold px-2 py-1 rounded shadow">-{discountPercent}%</span>
         )}
-        <div className={`absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/60 to-transparent flex justify-center gap-2 transition-opacity duration-300 ${isHovered ? "opacity-100" : "opacity-0"}`}>
-          <button onClick={() => onToggleWishlist?.(id)} className="p-2 bg-white rounded-full shadow hover:bg-gray-50" aria-label="Wishlist">
-            <Heart className={`w-4 h-4 ${isWishlisted ? "fill-rose-500 text-rose-500" : "text-gray-600"}`} />
+        <div className={`absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/60 to-transparent flex justify-center gap-2 transition-opacity duration-300 ${isHovered ? "opacity-100" : "opacity-0 group-focus-within:opacity-100"}`}>
+          <button type="button" onClick={() => onToggleWishlist?.(id)} className="p-2 bg-white rounded-full shadow hover:bg-gray-50" aria-label={`Wishlist ${title}`} aria-pressed={Boolean(isWishlisted)}>
+            <Heart className={`w-4 h-4 ${isWishlisted ? "fill-rose-500 text-rose-500" : "text-gray-600"}`} aria-hidden="true" />
           </button>
-          <a href={`/product/${slug}`} className="p-2 bg-white rounded-full shadow hover:bg-gray-50" aria-label="Quick view">
-            <Eye className="w-4 h-4 text-gray-600" />
+          <a href={`/product/${slug}`} className="p-2 bg-white rounded-full shadow hover:bg-gray-50" aria-label={`View ${title} details`}>
+            <Eye className="w-4 h-4 text-gray-600" aria-hidden="true" />
           </a>
-          <button onClick={handleAdd} disabled={!inStock} className="p-2 bg-indigo-600 text-white rounded-full shadow hover:bg-indigo-700 disabled:bg-gray-300" aria-label="Add to cart">
-            <ShoppingCart className="w-4 h-4" />
+          <button type="button" onClick={handleAdd} disabled={!inStock} className="p-2 bg-indigo-600 text-white rounded-full shadow hover:bg-indigo-700 disabled:bg-gray-300" aria-label={`Add ${title} to cart`}>
+            <ShoppingCart className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -135,10 +135,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         <h3 className="text-sm font-semibold text-gray-900 mt-1 line-clamp-2 min-h-[2.5rem]">
           <a href={`/product/${slug}`} className="hover:text-indigo-600">{title}</a>
         </h3>
-        <div className="flex items-center gap-1 mt-2">
-          {Array.from({ length: stars.full }).map((_, i) => <Star key={`f${i}`} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />)}
-          {stars.half && <Star className="w-3.5 h-3.5 fill-amber-400/50 text-amber-400" />}
-          {Array.from({ length: stars.empty }).map((_, i) => <Star key={`e${i}`} className="w-3.5 h-3.5 text-gray-300" />)}
+        <div className="flex items-center gap-1 mt-2" aria-label={`Rated ${rating.toFixed(1)} out of 5 stars`}>
+          {Array.from({ length: stars.full }).map((_, i) => <Star key={`f${i}`} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" aria-hidden="true" />)}
+          {stars.half && <Star className="w-3.5 h-3.5 fill-amber-400/50 text-amber-400" aria-hidden="true" />}
+          {Array.from({ length: stars.empty }).map((_, i) => <Star key={`e${i}`} className="w-3.5 h-3.5 text-gray-300" aria-hidden="true" />)}
           <span className="text-xs text-gray-500 ml-1">({reviewCount})</span>
         </div>
         <div className="flex items-baseline gap-2 mt-3">
@@ -149,7 +149,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         </div>
         <div className="flex items-center gap-1 mt-2 text-xs text-gray-500">
           {inStock ? (
-            <><Truck className="w-3.5 h-3.5 text-emerald-500" /><span className="text-emerald-600">In Stock</span></>
+            <><Truck className="w-3.5 h-3.5 text-emerald-500" aria-hidden="true" /><span className="text-emerald-600">In Stock</span></>
           ) : (
             <span className="text-rose-500">Out of Stock</span>
           )}
