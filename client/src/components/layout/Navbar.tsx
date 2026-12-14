@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import {
   Heart,
   LogOut,
   Menu,
-  Search,
   ShieldCheck,
   ShoppingBag,
   Sparkles,
@@ -13,6 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import { useAuth, useCart, useWishlist } from '../../context';
+import { SearchBar } from './SearchBar';
 
 export interface NavbarProps {
   searchSlot?: React.ReactNode;
@@ -31,16 +31,7 @@ export function Navbar({ searchSlot }: NavbarProps): React.ReactElement {
   const { itemCount, openDrawer } = useCart();
   const { wishlistCount } = useWishlist();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [quickQuery, setQuickQuery] = useState('');
-  const navigate = useNavigate();
   const location = useLocation();
-
-  const handleQuickSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    const trimmed = quickQuery.trim();
-    navigate(trimmed ? `/catalog?search=${encodeURIComponent(trimmed)}` : '/catalog');
-    setMobileOpen(false);
-  };
 
   return (
     <header className="sticky top-0 z-40 border-b border-gray-200 bg-white/95 backdrop-blur">
@@ -88,22 +79,7 @@ export function Navbar({ searchSlot }: NavbarProps): React.ReactElement {
         </div>
 
         <div className="hidden md:block flex-1 max-w-md">
-          {searchSlot || (
-            <form onSubmit={handleQuickSearch} role="search" className="relative">
-              <Search
-                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400"
-                aria-hidden="true"
-              />
-              <input
-                type="search"
-                value={quickQuery}
-                onChange={(e) => setQuickQuery(e.target.value)}
-                placeholder="Search products, brands, categories..."
-                aria-label="Search products"
-                className="w-full rounded-lg border border-gray-300 bg-gray-50 py-2 pl-9 pr-3 text-sm text-gray-900 placeholder:text-gray-500 focus:border-brand-500 focus:bg-white"
-              />
-            </form>
-          )}
+          {searchSlot || <SearchBar />}
         </div>
 
         <div className="flex items-center gap-2 sm:gap-3">
@@ -188,22 +164,7 @@ export function Navbar({ searchSlot }: NavbarProps): React.ReactElement {
       {mobileOpen && (
         <div className="border-t border-gray-200 bg-white px-4 py-4 lg:hidden space-y-3">
           <div className="md:hidden">
-            {searchSlot || (
-              <form onSubmit={handleQuickSearch} role="search" className="relative">
-                <Search
-                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400"
-                  aria-hidden="true"
-                />
-                <input
-                  type="search"
-                  value={quickQuery}
-                  onChange={(e) => setQuickQuery(e.target.value)}
-                  placeholder="Search catalog..."
-                  aria-label="Search products mobile"
-                  className="w-full rounded-lg border border-gray-300 bg-gray-50 py-2 pl-9 pr-3 text-sm"
-                />
-              </form>
-            )}
+            {searchSlot || <SearchBar onNavigate={() => setMobileOpen(false)} placeholder="Search catalog..." />}
           </div>
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
             {PRIMARY_LINKS.map((item) => (
