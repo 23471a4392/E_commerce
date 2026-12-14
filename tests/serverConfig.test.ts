@@ -28,8 +28,11 @@ describe('Server Configuration Loader', () => {
     expect(() => loadConfig({ DEFAULT_TAX_RATE: '-0.5' })).toThrow(/DEFAULT_TAX_RATE/);
   });
 
-  it('enforces explicit JWT_SECRET in production', () => {
+  it('enforces explicit JWT_SECRET in production and uses ephemeral hex key in dev', () => {
+    const devCfg = loadConfig({});
+    expect(devCfg.jwtSecret).toMatch(/^[a-f0-9]{64}$/);
     expect(() => loadConfig({ NODE_ENV: 'production' })).toThrow(/JWT_SECRET must be explicitly configured/);
+    expect(() => loadConfig({ NODE_ENV: 'production', JWT_SECRET: '   ' })).toThrow(/JWT_SECRET must be explicitly configured/);
     const prodCfg = loadConfig({ NODE_ENV: 'production', JWT_SECRET: 'super-secure-prod-key-12345' });
     expect(prodCfg.jwtSecret).toBe('super-secure-prod-key-12345');
   });

@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import dotenv from 'dotenv';
 
 dotenv.config();
@@ -16,7 +17,8 @@ export interface ServerConfig {
   rateLimitMaxRequests: number;
 }
 
-const DEFAULT_DEV_JWT_SECRET = 'oppenheimer-dev-secret-change-in-production';
+// Process-local CSPRNG fallback for local dev/test so no static signing key sits in source.
+const EPHEMERAL_DEV_SIGNING_KEY = crypto.randomBytes(32).toString('hex');
 
 function parsePositiveNumber(value: string | undefined, fallback: number, name: string): number {
   if (value === undefined || value.trim() === '') return fallback;
@@ -29,11 +31,13 @@ function parsePositiveNumber(value: string | undefined, fallback: number, name: 
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): ServerConfig {
   const nodeEnv = env.NODE_ENV || 'development';
-  const jwtSecret = env.JWT_SECRET || DEFAULT_DEV_JWT_SECRET;
+  const configuredKey = env.JWT_SECRET?.trim();
 
-  if (nodeEnv === 'production' && (!env.JWT_SECRET || env.JWT_SECRET === DEFAULT_DEV_JWT_SECRET)) {
+  if (nodeEnv === 'production' && !configuredKey) {
     throw new Error('JWT_SECRET must be explicitly configured with a strong secret in production');
   }
+
+  const jwtSecret = configuredKey || EPHEMERAL_DEV_SIGNING_KEY;
 
   return {
     port: parsePositiveNumber(env.PORT, 5000, 'PORT'),

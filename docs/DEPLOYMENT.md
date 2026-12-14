@@ -17,7 +17,7 @@ cp .env.example .env
 | `NODE_ENV` | `development` | Recommended (`production`) | Enables HSTS, hides stack traces in `errorHandler`, and enforces `JWT_SECRET` guard |
 | `PORT` | `5000` | No | Express HTTP listener port (non-negative number) |
 | `CORS_ORIGIN` | `*` | Recommended | Allowed browser origin for CORS requests with credentials |
-| `JWT_SECRET` | Dev fallback | **Yes** | Server refuses startup (`loadConfig`) if omitted or left on the default dev secret in `production` |
+| `JWT_SECRET` | Ephemeral CSPRNG key | **Yes** | Server refuses startup (`loadConfig`) if omitted or blank in `production` |
 | `JWT_EXPIRES_IN` | `7d` | No | Signed JWT token expiration interval |
 | `DEFAULT_PAGE_SIZE` | `12` | No | Default paginated catalog page size |
 | `FREE_SHIPPING_THRESHOLD` | `100` | No | Order subtotal threshold for complimentary shipping |

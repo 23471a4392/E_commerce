@@ -10,9 +10,9 @@
 
 | Metric | Baseline (Start) | Current | Target | Status |
 | :--- | :---: | :---: | :---: | :--- |
-| **Genuine Commits on `main`** | 13 | 213+ | 100+ | Exceeded Target (100+) |
-| **Genuine PRs Created** | 5 | 106 (PRs #1–#106) | 100+ | Exceeded Target (100+) |
-| **PRs Merged** | 5 | 105 (106 on #106 merge) | 100+ | Exceeded Target (100+) |
+| **Genuine Commits on `main`** | 13 | 215+ | 100+ | Exceeded Target (100+) |
+| **Genuine PRs Created** | 5 | 107 (PRs #1–#107) | 100+ | Exceeded Target (100+) |
+| **PRs Merged** | 5 | 106 (107 on #107 merge) | 100+ | Exceeded Target (100+) |
 | **PRs Awaiting Review** | 0 | 0 | 0 | Clear |
 | **Handwritten Source LOC** (`*.ts,*.tsx,*.js,*.jsx,*.mjs,*.css`, excl. `dist/` & `seeds/`) | 10,342 | 26,661 | Meaningful Expansion | +16,319 LOC |
 | **Total Source LOC** (incl. `seeds/*.js`, excl. `dist/`) | 50,857 | 67,182 | Meaningful Expansion | +16,325 LOC |
@@ -154,11 +154,12 @@
 - [x] **PR #104**: `docs/deployment-runbook` — Environment, container, and runtime hardening runbook (`docs/DEPLOYMENT.md`)
 - [x] **PR #105**: `docs/readme-and-compliance` — Updated `README.md` with full modules/docs & verified closed-source (license-absent) structure
 - [x] **PR #106**: `docs/final-release-and-tracker` — `CHANGELOG.md` v2.0.0 release summary and final execution tracker update
+- [x] **PR #107**: `security/ephemeral-dev-jwt-key` — Replace hardcoded dev JWT secret with 256-bit CSPRNG ephemeral key (`Metadata_Repo` secret-scan cleanup)
 
 ---
 
 ## Acceptance & Repository Status Notes
-- **Engineering Targets**: Achieved 106 genuine PRs, 213+ commits on `main`, 26,661 handwritten source LOC (201 files), and 50 passing test suites (135 tests).
+- **Engineering Targets**: Achieved 107 genuine PRs, 215+ commits on `main`, 26,661+ handwritten source LOC (201 files), clean secret scan (`0` findings target after PR #107), and 50 passing test suites (135 tests).
 - **Collaborator Invite**: Invited `Radhika-Thiriveedhi` (`write` / `push` permission, Invitation ID `351558518`).
 - **Remaining External/Historical Acceptance Constraints** (not alterable via code edits without repo settings/time):
   - GitHub repository visibility (`isPrivate: false`) and provenance history
