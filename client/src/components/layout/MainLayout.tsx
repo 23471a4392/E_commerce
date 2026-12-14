@@ -1,4 +1,5 @@
 import React from 'react';
+import { CartDrawer } from '../cart';
 import { Footer } from './Footer';
 import { Navbar } from './Navbar';
 
@@ -29,7 +30,7 @@ export function MainLayout({
       </main>
 
       <Footer />
-      {cartDrawer}
+      {cartDrawer !== undefined ? cartDrawer : <CartDrawer />}
     </div>
   );
 }
