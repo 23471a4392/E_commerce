@@ -6,3 +6,4 @@ export * from './Skeleton';
 export * from './Pagination';
 export * from './RatingStars';
 export * from './EmptyState';
+export * from './ErrorBoundary';
