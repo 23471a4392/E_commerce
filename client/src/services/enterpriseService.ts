@@ -88,10 +88,11 @@ export const enterpriseService = {
     return apiClient.get<InventoryItem[]>('/inventory/low-stock');
   },
 
-  adjustInventory(itemId: string, delta: number, reason: string): Promise<InventoryItem> {
+  adjustInventory(itemId: string, quantityChange: number, notes: string): Promise<InventoryItem> {
     return apiClient.post<InventoryItem>(`/inventory/items/${encodeURIComponent(itemId)}/adjust`, {
-      delta,
-      reason,
+      quantityChange,
+      type: 'manual_adjustment',
+      notes,
     });
   },
 
