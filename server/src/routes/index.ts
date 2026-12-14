@@ -14,6 +14,7 @@ import * as vendorController from '../controllers/vendorController';
 import * as fulfillmentController from '../controllers/fulfillmentController';
 import * as notificationController from '../controllers/notificationController';
 import { authenticateJWT, optionalAuth, requireAdmin } from '../middleware/auth';
+import { cacheHeadersAndEtag, noStoreHeaders } from '../middleware/cache';
 import { asyncHandler } from '../middleware/errorHandler';
 import { requireBodyFields, validateCatalogQuery } from '../middleware/validate';
 import { buildOpenApiSpec } from '../docs/openapi';
@@ -21,11 +22,12 @@ import { buildOpenApiSpec } from '../docs/openapi';
 const router = Router();
 
 // --- API SPECIFICATION ---
-router.get('/docs', (_req, res) => {
+router.get('/docs', cacheHeadersAndEtag(300), (_req, res) => {
   res.json({ success: true, data: buildOpenApiSpec('/api/v1') });
 });
 
 // --- AUTH ROUTES ---
+router.use('/auth', noStoreHeaders);
 router.post('/auth/register', requireBodyFields(['name', 'email', 'password']), asyncHandler(authController.register));
 router.post('/auth/login', requireBodyFields(['email', 'password']), asyncHandler(authController.login));
 router.get('/auth/me', authenticateJWT, asyncHandler(authController.getMe));
@@ -36,21 +38,21 @@ router.post('/auth/wishlist', authenticateJWT, asyncHandler(authController.toggl
 router.post('/auth/change-password', authenticateJWT, requireBodyFields(['currentPassword', 'newPassword']), asyncHandler(authController.changePassword));
 
 // --- PRODUCT CATALOG ROUTES ---
-router.get('/products', validateCatalogQuery, asyncHandler(productController.getProducts));
-router.get('/products/featured', asyncHandler(productController.getFeaturedProducts));
-router.get('/products/trending', asyncHandler(productController.getTrendingProducts));
-router.get('/products/autocomplete', asyncHandler(productController.getAutocomplete));
-router.get('/products/:id/related', asyncHandler(productController.getRelatedProducts));
-router.get('/products/:slug', asyncHandler(productController.getProductBySlug));
+router.get('/products', cacheHeadersAndEtag(30), validateCatalogQuery, asyncHandler(productController.getProducts));
+router.get('/products/featured', cacheHeadersAndEtag(60), asyncHandler(productController.getFeaturedProducts));
+router.get('/products/trending', cacheHeadersAndEtag(60), asyncHandler(productController.getTrendingProducts));
+router.get('/products/autocomplete', cacheHeadersAndEtag(30), asyncHandler(productController.getAutocomplete));
+router.get('/products/:id/related', cacheHeadersAndEtag(60), asyncHandler(productController.getRelatedProducts));
+router.get('/products/:slug', cacheHeadersAndEtag(30), asyncHandler(productController.getProductBySlug));
 router.post('/products', authenticateJWT, requireAdmin, asyncHandler(productController.createProduct));
 router.put('/products/:id', authenticateJWT, requireAdmin, asyncHandler(productController.updateProduct));
 router.delete('/products/:id', authenticateJWT, requireAdmin, asyncHandler(productController.deleteProduct));
 
 // --- CATEGORIES & BRANDS ---
-router.get('/categories', asyncHandler(categoryController.getCategories));
-router.get('/categories/:id', asyncHandler(categoryController.getCategoryById));
+router.get('/categories', cacheHeadersAndEtag(120), asyncHandler(categoryController.getCategories));
+router.get('/categories/:id', cacheHeadersAndEtag(120), asyncHandler(categoryController.getCategoryById));
 router.post('/categories', authenticateJWT, requireAdmin, asyncHandler(categoryController.createCategory));
-router.get('/brands', asyncHandler(categoryController.getBrands));
+router.get('/brands', cacheHeadersAndEtag(120), asyncHandler(categoryController.getBrands));
 router.post('/brands', authenticateJWT, requireAdmin, asyncHandler(categoryController.createBrand));
 
 // --- CART & COUPONS ---
