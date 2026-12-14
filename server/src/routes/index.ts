@@ -67,6 +67,9 @@ router.delete('/reviews/:id', authenticateJWT, requireAdmin, asyncHandler(review
 
 // --- ADMIN ---
 router.get('/admin/analytics', authenticateJWT, requireAdmin, asyncHandler(adminController.getDashboardAnalytics));
+router.get('/admin/analytics/range', authenticateJWT, requireAdmin, asyncHandler(adminController.getAnalyticsRangeAdmin));
+router.get('/admin/export/orders.csv', authenticateJWT, requireAdmin, asyncHandler(adminController.exportOrdersCsvAdmin));
+router.get('/admin/export/products.csv', authenticateJWT, requireAdmin, asyncHandler(adminController.exportProductsCsvAdmin));
 router.get('/admin/orders', authenticateJWT, requireAdmin, asyncHandler(adminController.getAllOrdersAdmin));
 router.put('/admin/orders/:id/status', authenticateJWT, requireAdmin, asyncHandler(adminController.updateOrderStatusAdmin));
 router.get('/admin/customers', authenticateJWT, requireAdmin, asyncHandler(adminController.getAllCustomersAdmin));

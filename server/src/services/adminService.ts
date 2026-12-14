@@ -78,4 +78,70 @@ export class AdminService {
       .filter((p) => p.stockQuantity <= (p.lowStockAlert ?? threshold))
       .sort((a, b) => a.stockQuantity - b.stockQuantity);
   }
+
+  public static getAnalyticsByDateRange(fromIso?: string, toIso?: string) {
+    const fromTime = fromIso ? new Date(fromIso).getTime() : -Infinity;
+    const toTime = toIso ? new Date(toIso).getTime() : Infinity;
+    if (Number.isNaN(fromTime) || Number.isNaN(toTime)) {
+      throw new ValidationError('Invalid ISO date range parameters.');
+    }
+
+    const orders = db.getAllOrders().filter((o) => {
+      if (o.status === 'cancelled' || o.status === 'refunded') return false;
+      const t = new Date(o.createdAt).getTime();
+      return t >= fromTime && t <= toTime;
+    });
+
+    const revenue = orders.reduce((s, o) => s + o.totalAmount, 0);
+    const count = orders.length;
+    return {
+      from: fromIso || null,
+      to: toIso || null,
+      totalOrders: count,
+      totalRevenue: parseFloat(revenue.toFixed(2)),
+      averageOrderValue: count > 0 ? parseFloat((revenue / count).toFixed(2)) : 0,
+    };
+  }
+
+  private static escapeCsvCell(value: unknown): string {
+    let str = String(value ?? '');
+    if (/^[=+\-@]/.test(str)) {
+      str = `'${str}`;
+    }
+    if (/[",\n\r]/.test(str)) {
+      return `"${str.replace(/"/g, '""')}"`;
+    }
+    return str;
+  }
+
+  public static exportOrdersCsv(): string {
+    const header = ['OrderNumber', 'CustomerName', 'CustomerEmail', 'Status', 'Subtotal', 'Discount', 'Tax', 'Shipping', 'Total', 'CreatedAt'];
+    const rows = db.getAllOrders().map((o) =>
+      [
+        o.orderNumber,
+        o.customerName,
+        o.customerEmail,
+        o.status,
+        o.subtotal.toFixed(2),
+        o.discountAmount.toFixed(2),
+        o.taxAmount.toFixed(2),
+        o.shippingFee.toFixed(2),
+        o.totalAmount.toFixed(2),
+        o.createdAt,
+      ]
+        .map((c) => this.escapeCsvCell(c))
+        .join(',')
+    );
+    return [header.join(','), ...rows].join('\n');
+  }
+
+  public static exportProductsCsv(): string {
+    const header = ['ID', 'Slug', 'Title', 'Category', 'Brand', 'Price', 'Stock', 'Rating'];
+    const rows = db.getAllProducts().map((p) =>
+      [p.id, p.slug, p.title, p.categoryName, p.brandName, p.basePrice.toFixed(2), p.stockQuantity, p.rating]
+        .map((c) => this.escapeCsvCell(c))
+        .join(',')
+    );
+    return [header.join(','), ...rows].join('\n');
+  }
 }
