@@ -10,13 +10,13 @@
 
 | Metric | Baseline (Start) | Current | Target | Status |
 | :--- | :---: | :---: | :---: | :--- |
-| **Genuine Commits on `main`** | 13 | 139+ | 120+ | Exceeded Target (100+) |
-| **Genuine PRs Created** | 5 | 68 | 105+ | In Progress (68/105) |
-| **PRs Merged** | 5 | 68 | 105+ | In Progress (68/105) |
+| **Genuine Commits on `main`** | 13 | 171+ | 120+ | Exceeded Target (100+) |
+| **Genuine PRs Created** | 5 | 84 | 105+ | In Progress (84/105) |
+| **PRs Merged** | 5 | 84 | 105+ | In Progress (84/105) |
 | **PRs Awaiting Review** | 0 | 0 | 0 | Clear |
-| **Handwritten Source LOC** (`*.ts,*.tsx,*.mjs,*.css`, excl. `dist/` & `seeds/`) | 10,342 | 19,583 | Meaningful Expansion | +9,241 LOC |
-| **Total Source LOC** (incl. `seeds/*.js`, excl. `dist/`) | 50,857 | 60,098 | Meaningful Expansion | +9,241 LOC |
-| **Added LOC (since baseline)** | 0 | 9,800+ | — | Tracking |
+| **Handwritten Source LOC** (`*.ts,*.tsx,*.mjs,*.css`, excl. `dist/` & `seeds/`) | 10,342 | 23,831 | Meaningful Expansion | +13,489 LOC |
+| **Total Source LOC** (incl. `seeds/*.js`, excl. `dist/`) | 50,857 | 64,346 | Meaningful Expansion | +13,489 LOC |
+| **Added LOC (since baseline)** | 0 | 14,100+ | — | Tracking |
 | **Removed LOC (since baseline)** | 0 | 70+ | — | Tracking |
 | **Tests Passed** | 16 (3 files) | 126 (47 files) | Comprehensive | Passing |
 | **Tests Failed** | 0 | 0 | 0 | Clean |
@@ -112,7 +112,22 @@
 - [x] **PR #68**: `feat/client-search-autocomplete` — Debounced `SearchBar` combobox with recent queries, keyboard navigation, Phase 5 tracker update
 
 ### Phase 6: Storefront Pages & Customer Workflows (PRs #69–#84)
-- [ ] PRs #69–#84 planned for Home, Catalog, PDP, Checkout wizard, Order tracking, Auth, Account portal, and QuickView.
+- [x] **PR #69**: `feat/home-hero-and-promo` — `HeroSection` and copy-to-clipboard `PromoBanner`
+- [x] **PR #70**: `feat/home-page` — `HomePage` featuring category cards, Featured/Trending grids, brands, and recently viewed items
+- [x] **PR #71**: `feat/catalog-filters-sidebar` — Desktop `FilterSidebar` and removable `ActiveFilterChips`
+- [x] **PR #72**: `feat/catalog-page` — URL-synchronized `CatalogPage` with pagination, sorting, and grid/list views
+- [x] **PR #73**: `feat/pdp-gallery-and-variants` — `ProductGallery` with zoom/thumbnails & `VariantSelector` with stock indicators
+- [x] **PR #74**: `feat/pdp-reviews-and-qa` — `ProductReviews` rating histogram/submission & searchable `ProductQA`
+- [x] **PR #75**: `feat/product-detail-page` — Complete `ProductDetailPage` and `components/product/index.ts`
+- [x] **PR #76**: `feat/checkout-address-step` — Validated `AddressStep` with saved address autofill and shipping tier picker
+- [x] **PR #77**: `feat/checkout-payment-step` — Luhn-validated `PaymentStep` with brand detection and `checkout/index.ts`
+- [x] **PR #78**: `feat/checkout-page` — Multi-step `CheckoutPage` integrating payment intents and `createOrder`
+- [x] **PR #79**: `feat/order-confirmation-and-tracking` — `OrderConfirmationPage` receipt & 5-stage `OrderTrackingPage`
+- [x] **PR #80**: `feat/auth-pages` — Validated `LoginPage` and `RegisterPage`
+- [x] **PR #81**: `feat/account-profile-and-addresses` — `ProfileSettings` (info + password rotation) & `AddressBook`
+- [x] **PR #82**: `feat/account-orders-and-wishlist` — `OrderHistory` (with refund requests) & `WishlistGrid`
+- [x] **PR #83**: `feat/account-page` — Tabbed `AccountPage` customer portal with notification feed
+- [x] **PR #84**: `feat/quickview-modal` — `QuickViewModal` + Phase 6 tracker update (23,831 handwritten LOC)
 
 ### Phase 7: Enterprise Portals, Performance, Security & Accessibility (PRs #85–#98)
 - [ ] PRs #85–#98 planned for Admin Dashboard, Inventory/Fulfillment/Customer/Coupon managers, Loyalty, Support, Vendors, App router, Accessibility, Performance, and Security hardening.

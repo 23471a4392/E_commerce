@@ -6,3 +6,4 @@ export * from './ProductGallery';
 export * from './VariantSelector';
 export * from './ProductReviews';
 export * from './ProductQA';
+export * from './QuickViewModal';
